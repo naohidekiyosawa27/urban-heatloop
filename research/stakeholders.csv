@@ -1,0 +1,12 @@
+stakeholder,power,interest,identifier,quadrant,engagement
+Gemah Ripah / AD host,5,5,AD,Players,"Gas availability, contract and digestate"
+Market operator / vendor association,4,5,MKT,Players,Aggregate demand; enforce collection and service fee
+Pemkab / DLH / Dinas Perdagangan,5,4,GOV,Players,"Waste service agreement, permits and avoided cost proof"
+Financing cooperative / lender,4,4,FIN,Players,Validate risk-sharing and financing terms
+PLN,5,2,ELEC,Context setters,"Check interconnection, metering and tariff"
+ESDM / safety regulator,5,1,REG,Context setters,Technical compliance and policy alignment
+Individual vendors,2,5,FOOD,Subjects,"Co-design menus, tariffs and service quality"
+Waste workers,2,4,WST,Subjects,"Training, PPE, wages and role transition"
+Nearby residents,1,4,HOME,Subjects,"Odour, traffic and grievance mechanism"
+UGM / research partners,2,4,R&D,Subjects,Independent measurement and model review
+Wider public / nonparticipants,1,1,PUB,Crowd,Transparent public reporting

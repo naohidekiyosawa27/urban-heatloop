@@ -1,0 +1,43 @@
+parameter,unit,base,low,mode,high,distribution,source
+meals,meals/d,1000.0,1000.0,1000.0,1000.0,fixed or pathway,Design assumption
+waste,kg wet/d,300.0,300.0,300.0,300.0,fixed or pathway,"Design assumption, regional catchment not measured"
+ts,fraction,0.28,0.14,0.28,0.46,triangular,[6] Table 3: 1-moisture fraction
+vs,fraction,0.96,0.65,0.96,0.98,triangular,[6] Table 5
+yield_bg,m3/kg VS,0.35,0.18,0.35,0.7,triangular,[2] 0.70 m3/kgVS; [9] 7471 m3/y at 250 kg/d; conservative transfer assumption
+ch4,fraction,0.569,0.5,0.569,0.62,triangular,[2] 56.9%; range [6] Table 5
+leak,fraction,0.02,0.01,0.02,0.08,triangular,[6] Table 5
+ad_el,kWh/t wet,29.0,4.2,29.0,73.9,triangular,[6] Table 5
+ad_heat,MJ/t wet,295.0,2.6,295.0,406.8,triangular,[6] Table 5
+eta_lpg,fraction,0.48,0.42,0.48,0.55,triangular,[4] WBT 48%; range assumed
+eta_bio,fraction,0.55,0.45,0.55,0.65,triangular,Engineering/planning assumption; validate locally
+eta_ind,fraction,0.8,0.7,0.8,0.9,triangular,[4] WBT 80%; range assumed
+eta_boiler,fraction,0.8,0.8,0.8,0.8,fixed or pathway,Engineering/planning assumption; validate locally
+pv_kw,kWp,40.0,40.0,40.0,40.0,fixed or pathway,Engineering/planning assumption; validate locally
+ghi,kWh/m2/d,4.73,4.5,4.73,5.77,triangular,[7] 4.73–5.77 kWh/m2/day; lower bound stress assumption
+pr,fraction,0.78,0.7,0.78,0.85,triangular,Engineering/planning assumption; validate locally
+km,km/d,20.0,10.0,20.0,40.0,triangular,Model route assumption
+ev_kwh_km,kWh/km,0.2,0.12,0.2,0.3,triangular,Engineering assumption; not vehicle test
+diesel_l_km,L/km,0.12,0.12,0.12,0.12,fixed or pathway,Engineering assumption; not fleet record
+grid_ef,kgCO2e/kWh,0.87,0.87,0.87,0.87,fixed or pathway,[17] Jamali example 0.87 kgCO2e/kWh; pathway assumed
+lpg_price,IDR/kg,16000.0,6333.0,16000.0,18333.0,triangular,"[18] reported 3 kg/12 kg Jakarta area prices, scenario"
+grid_price,IDR/kWh,1444.7,1200.0,1444.7,1900.0,triangular,[5] household proxy 1444.7; business tariff not validated
+diesel_price,IDR/L,13000.0,13000.0,13000.0,13000.0,fixed or pathway,Engineering/planning assumption; validate locally
+pv_unit,IDR/kWp,13000000.0,12000000.0,13000000.0,15000000.0,triangular,"[16] 13 million IDR/kWp model basis, 12–15 million range"
+ad_cap_mult,fraction,1.0,0.65,1.0,1.6,triangular,"[9] scale reference 52,237 USD at 200 m3/d, multiplier assumed"
+disc,fraction,0.08,0.05,0.08,0.12,triangular,Engineering/planning assumption; validate locally
+labour,IDR/y,60000000.0,40000000.0,60000000.0,90000000.0,triangular,Assumed incremental labour cost; not wage survey
+waste_fee,IDR/t wet,150000.0,0.0,150000.0,300000.0,triangular,Assumed waste fee; not contract
+digest_fee,IDR/t wet,100000.0,50000.0,100000.0,250000.0,triangular,Assumed fee per incoming wet tonne; not contract
+util,fraction,1.0,0.65,1.0,1.0,triangular,Model assumption
+meal_factor,fraction,1.0,0.7,1.0,1.4,triangular,Model assumption; diary uncertainty
+lf_capture,fraction,0.285,0.0,0.285,0.6,triangular,"[6] Table 8, transfer proxy; range adapted"
+lf_oxid,fraction,0.25,0.1,0.25,0.55,triangular,[6] Table 8
+lf_doc,fraction,0.88,0.4,0.88,1.0,triangular,[6] Table 8
+lf_docf,fraction,0.84,0.36,0.84,0.92,triangular,[6] Table 8
+lf_carbon,fraction,0.5,0.18,0.5,0.58,triangular,[6] Table 3
+pv_ef,kgCO2e/kWh,0.04,0.02,0.04,0.08,triangular,[19] 26.2–40.4 gCO2e/kWh case; model range assumed
+lpg_ef,kgCO2e/kWh fuel,0.25,0.22,0.25,0.3,triangular,[20] 66.44 gCO2/MJ (0.239 kg/kWh) Japan proxy; 0.25 chosen
+diesel_ef,kgCO2e/L,3.2,3.2,3.2,3.2,fixed or pathway,Engineering/planning assumption; validate locally
+digest_ef,kgCO2e/kg wet,0.03,0.01,0.03,0.12,triangular,"Screening proxy, unvalidated"
+ad_asset_ef,kgCO2e/kg wet,0.015,0.005,0.015,0.04,triangular,"Screening proxy, unvalidated"
+other_asset_ef,kgCO2e/kg wet,0.01,0.003,0.01,0.03,triangular,"Screening proxy, unvalidated"

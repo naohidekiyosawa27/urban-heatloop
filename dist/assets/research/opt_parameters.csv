@@ -1,0 +1,9 @@
+parameter,base,low,mode,high,provenance
+contract_usd_gj,22.0,15.0,22.0,30.0,"IEA 2025 Fig 2.5 biomethane production-cost benchmark (approx. small 22, large 15 USD/GJ); proxy of bundled raw-gas + waste service, not actual tariff"
+cart_cap,10000000.0,7000000.0,10000000.0,20000000.0,"Engineering allowance, electric cart; quote required"
+cart_en,2.0,1.0,2.0,4.0,"On-site logistics allowance, kWh/day"
+handling,100000.0,50000.0,100000.0,250000.0,Incremental handling labour and sorting allowance (IDR/t); not a measured cost
+network,50000000.0,35000000.0,50000000.0,85000000.0,Existing base allowance for conditioned gas distribution/storage; quote required
+induction,30000000.0,20000000.0,30000000.0,50000000.0,Existing base allowance for induction equipment
+availability,1.0,0.7,0.95,1.0,Fraction of net gas allocated/available; base 1; uncertainty planning assumption
+avoid_cost,1.0,0.0,0.7,1.0,"Share of baseline landfill and truck cost that is actually avoidable by combined-service owner; base 1, no-avoid case shown"
