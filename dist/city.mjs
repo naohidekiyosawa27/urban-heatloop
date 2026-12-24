@@ -5,19 +5,19 @@ export async function mountCity(select, getState){
  const host=document.querySelector('#canvasHost'),labels=document.querySelector('#scene-labels'),status=document.querySelector('#scene-status');
  const scene=new T.Scene(), camera=new T.PerspectiveCamera(36,1,.1,350);
  camera.position.set(68,61,76);
- let renderer;try{renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'high-performance'});}catch(e){status.textContent='WebGL tidak tersedia · render Blender';return null;}
- renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.26;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;host.append(renderer.domElement);renderer.domElement.setAttribute('aria-label','Model kota 3D; gunakan tombol aset untuk memilih');renderer.domElement.tabIndex=0;
+ let renderer;try{renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'high-performance'});}catch(e){status.textContent='WebGL unavailable · Blender render';return null;}
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.26;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;host.append(renderer.domElement);renderer.domElement.setAttribute('aria-label','3D district model; use asset buttons to select');renderer.domElement.tabIndex=0;
  const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,0,0);controls.enableDamping=true;controls.minDistance=51;controls.maxDistance=185;controls.maxPolarAngle=Math.PI*.47;controls.minPolarAngle=.19;controls.update();controls.saveState();controls.listenToKeyEvents(renderer.domElement);
  scene.add(new T.HemisphereLight(0xe7f8ff,0x708468,2.35));let sun=new T.DirectionalLight(0xffe2bf,3.05);sun.position.set(-40,58,29);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-55;sun.shadow.camera.right=55;sun.shadow.camera.top=45;sun.shadow.camera.bottom=-45;sun.shadow.camera.far=150;sun.shadow.bias=-.0005;scene.add(sun);const fill=new T.DirectionalLight(0xd9f4ef,.75);fill.position.set(40,22,-30);scene.add(fill);
  const asset=await new GLTFLoader().loadAsync('./assets/district.glb');
  scene.add(asset.scene);asset.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
- const info={Market:['Pasar',[-7,5,-5]],PV:['Solar PV',[-7,5.3,-10]],Kitchen:['Cooking hub',[6,5.7,.6]],Digester:['Shared AD',[30,6.7,-11]],Waste:['Organik',[27,3.5,2]],Buffer:['Gas buffer',[28,4,-17]],Cart:['E-cart',[4,2.6,9]],Grid:['PLN',[13,4,18]]};
- const pins={};for(const [key,[name,point]] of Object.entries(info)){const el=document.createElement('button');el.className='asset-pin';el.dataset.asset=key;el.innerHTML='<i></i>'+name;el.setAttribute('aria-label','Pilih '+name);el.addEventListener('click',()=>select(key));labels.append(el);pins[key]={el,v:new T.Vector3(...point)}}
+ const info={Market:['Market',[-7,5,-5]],PV:['Solar PV',[-7,5.3,-10]],Kitchen:['Cooking hub',[6,5.7,.6]],Digester:['Shared AD',[30,6.7,-11]],Waste:['Organic waste',[27,3.5,2]],Buffer:['Gas buffer',[28,4,-17]],Cart:['E-cart',[4,2.6,9]],Grid:['PLN grid',[13,4,18]]};
+ const pins={};for(const [key,[name,point]] of Object.entries(info)){const el=document.createElement('button');el.className='asset-pin';el.dataset.asset=key;el.innerHTML='<i></i>'+name;el.setAttribute('aria-label','Select '+name);el.addEventListener('click',()=>select(key));labels.append(el);pins[key]={el,v:new T.Vector3(...point)}}
  const flowDefs=[
- {key:'pv',points:[[-7,4.6,-4],[-7,.6,4],[6,.6,4],[6,3.3,.6]],color:0xf7c968},
- {key:'gas',points:[[30,5,-11],[28,3,-17],[16,1,-17],[12,1,-1],[6,3,.6]],color:0x80e0ad},
- {key:'waste',points:[[-7,1,3],[-7,.6,9],[17,.6,9],[17,.6,2],[27,1,2]],color:0x7abce8},
- {key:'grid',points:[[13,2,18],[13,.6,10],[6,.6,10],[6,3,.6]],color:0xbdafef}
+ {key:'pv',points:[[-7,4.6,-4],[-7,.6,4],[6,.6,4],[6,3.3,.6]],color:0xe8b94e},
+ {key:'gas',points:[[30,5,-11],[28,3,-17],[16,1,-17],[12,1,-1],[6,3,.6]],color:0x4ec0d8},
+ {key:'waste',points:[[-7,1,3],[-7,.6,9],[17,.6,9],[17,.6,2],[27,1,2]],color:0x518fe0},
+ {key:'grid',points:[[13,2,18],[13,.6,10],[6,.6,10],[6,3,.6]],color:0xad94dc}
  ];
  const flows=flowDefs.map(d=>{const curve=new T.CatmullRomCurve3(d.points.map(p=>new T.Vector3(...p)),false,'centripetal');const group=new T.Group();const tube=new T.Mesh(new T.TubeGeometry(curve,70,.095,6,false),new T.MeshBasicMaterial({color:d.color,transparent:true,opacity:.65}));group.add(tube);const balls=Array.from({length:8},()=>{const o=new T.Mesh(new T.SphereGeometry(.20,8,8),new T.MeshBasicMaterial({color:d.color}));group.add(o);return o;});scene.add(group);return {curve,balls,group,key:d.key,tube}});
  let draw=true,motion=!matchMedia('(prefers-reduced-motion: reduce)').matches,active='PV',raf=0,dirty=true;const raycaster=new T.Raycaster(),pointer=new T.Vector2();let down=[0,0];
@@ -31,6 +31,6 @@ export async function mountCity(select, getState){
  document.querySelector('#zoomIn').onclick=()=>{camera.position.lerp(controls.target,.13);controls.update();dirty=true;};
  document.querySelector('#zoomOut').onclick=()=>{camera.position.sub(controls.target).multiplyScalar(1.15).add(controls.target);controls.update();dirty=true;};
  document.querySelector('#resetCam').onclick=()=>{controls.reset();dirty=true};
- document.querySelector('#fallback').style.display='none';status.textContent='3D interaktif · klik aset';selectAsset(active);requestAnimationFrame(tick);
+ document.querySelector('#fallback').style.display='none';status.textContent='Interactive 3D · select an asset';selectAsset(active);requestAnimationFrame(tick);
  return {select:selectAsset,toggle(v){draw=v;dirty=true},update(){dirty=true}};
 }
