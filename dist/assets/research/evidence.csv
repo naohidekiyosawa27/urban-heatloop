@@ -1,0 +1,10 @@
+parameter,evidence,model_role,limitation,url
+PV CAPEX,"Hayati et al. (2025), Widyakala, 12-15 million IDR/kWp; adopted 13 million",13 million base; 12-15 million sampling,estimate not a vendor quote,https://doi.org/10.36262/widyakala.v12i2.1510
+AD operating precedent,"UGM Faculty of Engineering (2024), Gemah Ripah fruit market biogas plant",brownfield concept,does not validate spare capacity or retrofit price,https://ft.ugm.ac.id/kontribusi-fakultas-teknik-ugm-dalam-penanganan-sampah-buah-di-pasar-buah-gemah-ripah-menjadi-biogas/
+Labour,"Yogyakarta City Government (24 Dec 2025), 2026 UMK 2,827,593 IDR/month","45 million/year allocation: thirteen monthly wages plus about 22% reserve","planning allocation requires staffing roster, employer contributions, relief and host overhead",https://warta.jogjakota.go.id/detail/index/45552
+Waste treatment,"BPK DIY (22 Sep 2025), ITF Bawuran burning treatment 485,000 IDR/t before tax; reported net revenue 420,000 IDR/t",420k benchmark stress case,not an AD fee nor a confirmed equivalent landfill comparator,https://yogyakarta.bpk.go.id/pemkot-jogja-bakal-buang-sampah-ke-tpst-piyungan/
+Waste treatment upper benchmark,"BPK DIY (13 Feb 2025), reported Bawuran agreement 450,000 IDR/t",450k stretch sensitivity,not AD contract or entitlement,https://yogyakarta.bpk.go.id/besaran-uang-sampah-akan-diubah/
+AD gate fee/digestate,"Li et al. (2025), Bioresource Technology 131815",motivates gate-fee and digestate sensitivity,industrial foreign context no local unit-cost transfer,https://doi.org/10.1016/j.biortech.2024.131815
+AD physical study,"Tiong et al. (2024), Journal of Cleaner Production 140752",original yield and methane inputs retained,Singapore hawker centre not local validation,https://doi.org/10.1016/j.jclepro.2024.140752
+AD CAPEX share,"Original Appendix A engineering range and documented local brownfield precedent",0.8 central; 0.65 stretch; not measured,verify equivalent reserved capacity and host access allocation,
+Contingency,"Engineering allowance not a quotation",5% of upfront equipment cost; 0-10% uncertainty,does not cover every engineering risk,

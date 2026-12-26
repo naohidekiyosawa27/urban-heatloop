@@ -2,7 +2,7 @@
 export const sum = a=>a.reduce((x,y)=>x+y,0);
 export function solve(data,inputs={},kw=40,caseId=3){
  const p={...data.base,...inputs}, {DAY,H,LPG_MEAL,LHV,LHV_CH4,RHO_CH4,GWP}=data.constants;
- const b=caseId===2||caseId===3,v=caseId===1||caseId===3,ev=b&&p.electric_collection!==false;
+ const b=caseId===2||caseId===3||caseId===4,v=caseId===1||caseId===3||caseId===4,ev=b&&p.electric_collection!==false;
  const w=p.waste*p.util, meals=p.meals*p.util, refLpg=meals*LPG_MEAL*p.meal_factor/LHV, q=refLpg*LHV*p.eta_lpg;
  const vs=w*p.ts*p.vs,gas=b?vs*p.yield_bg:0,methane=gas*p.ch4,gross=methane*LHV_CH4,lost=gross*p.leak,heat=b?w/1000*p.ad_heat/3.6:0;
  const own=Math.min(gross-lost,heat/p.eta_boiler),heat_gap=Math.max(heat-own*p.eta_boiler,0),gasAvail=Math.max(gross-lost-own,0);
@@ -17,12 +17,12 @@ export function solve(data,inputs={},kw=40,caseId=3){
  const refghg={'LPG':refLpg*LHV*p.lpg_ef,'Grid':0,'PV lifecycle':0,'Methane leakage':0,'Landfill methane':landfill,'Diesel collection':p.km*p.diesel_l_km*p.diesel_ef,'Landfill operation':landfillOp,'Digestate handling':0,'AD infrastructure':0,'EV / cooker infrastructure':0};
  const ghg={'LPG':lpg*LHV*p.lpg_ef,'Grid':grid*p.grid_ef,'PV lifecycle':pv*p.pv_ef,'Methane leakage':methane*p.leak*RHO_CH4*GWP,'Landfill methane':b?0:landfill,'Diesel collection':diesel*p.diesel_ef,'Landfill operation':b?0:landfillOp,'Digestate handling':b?w*p.digest_ef:0,'AD infrastructure':b?w*p.ad_asset_ef:0,'EV / cooker infrastructure':b||v?w*p.other_asset_ef:0};
  const co2=sum(Object.values(ghg))*DAY,refco2=sum(Object.values(refghg))*DAY;
- const adcap=b?52237*16000*(30/200)**.6*p.ad_cap_mult:0,pvcap=v?kw*p.pv_unit:0,evcap=ev?70e6:0,net=b?50e6:0,ind=v?30e6:0,cap=adcap+pvcap+evcap+net+ind;
+ const adcap=b?52237*16000*(30/200)**.6*p.ad_cap_mult:0,pvcap=v?kw*p.pv_unit:0,evcap=ev?70e6:0,net=b?50e6:0,ind=v?30e6:0,cap=(adcap+pvcap+evcap+net+ind)*(1+(caseId===4?(p.contingency??0):0));
  const fixed=.04*adcap+.015*pvcap+.04*(evcap+net+ind)+(b?p.labour:0);
  const op=DAY*(lpg*p.lpg_price+grid*p.grid_price+diesel*p.diesel_price+w/1000*(b?p.digest_fee:p.waste_fee))+fixed;
  const refop=DAY*(refLpg*p.lpg_price+p.km*p.diesel_l_km*p.diesel_price+w/1000*p.waste_fee),annual_sav=caseId===0?0:refop-op,disc=p.disc,ann=(1-(1+disc)**-H)/disc;
  const r8=.35*evcap+.30*ind,r10=.10*pvcap+.15*adcap,replace8=r8/(1+disc)**8,replace10=r10/(1+disc)**10,npc=cap+op*ann+replace8+replace10,npv=caseId===0?0:refop*ann-npc;
- const lcoe=pv-curtail>1e-9?(pvcap+.015*pvcap*ann+.10*pvcap/(1+disc)**10)/((pv-curtail)*DAY*ann):null,lcoe_gross=pv>1e-9?(pvcap+.015*pvcap*ann+.10*pvcap/(1+disc)**10)/(pv*DAY*ann):null;
+ const lcoe=pv-curtail>1e-9?(pvcap*(1+(caseId===4?(p.contingency??0):0))+.015*pvcap*ann+.10*pvcap/(1+disc)**10)/((pv-curtail)*DAY*ann):null,lcoe_gross=pv>1e-9?(pvcap*(1+(caseId===4?(p.contingency??0):0))+.015*pvcap*ann+.10*pvcap/(1+disc)**10)/(pv*DAY*ann):null;
  const cf=Array.from({length:H+1},(_,i)=>i===0?-cap:annual_sav-(i===8?r8:0)-(i===10?r10:0));
  const f=r=>sum(cf.map((x,i)=>x/(1+r)**i));let lo=-.5,hi=1,irr=null;if(f(lo)*f(hi)<0){for(let i=0;i<80;i++){let m=(lo+hi)/2;if(f(lo)*f(m)>0)lo=m;else hi=m;}irr=(lo+hi)/2;}
  let c=0;const cumulative=cf.map((x,i)=>c+=x/(1+disc)**i),cross=cumulative.findIndex(x=>x>=0);

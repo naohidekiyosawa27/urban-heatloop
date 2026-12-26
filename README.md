@@ -12,3 +12,6 @@ Upload the `dist` directory to Netlify Drop or configure a Git deployment with p
 - `blender -b -t 8 --python blender/build_city.py`: recreate the conceptual district, editable Blender file and GLB export. Three.js uses GLTFLoader and OrbitControls to load and explore the real Blender geometry.
 - Monte Carlo and sensitivity are fixed results of the final GIVA paper (S3, 40 kWp, 10,000 draws). Sliders calculate deterministic S0–S3 scenarios. The 26 kWp sweep maximises NPV subject to ≥80% LPG displacement; NPV remains negative. CSVs replace the older S5 workbook; this is not a field-validated model.
 - Geometry is illustrative, not a survey; the model represents an idealized day. No measured sensor data, partnership, vendor quote or guaranteed result.
+
+## S4 revision (Appendix H)
+S4 is a conditional shared-infrastructure 24 kWp design, with a 5% CAPEX allowance. S0–S3 retain their original results. Run `python research/s4.py` for the deterministic scenarios, fixed-seed Monte Carlo and sensitivity. The local disposal-price benchmark concerns thermal treatment, not a verified AD contract; no double counting or net-zero claim. The website adds S4 presets and precomputed broad/qualified uncertainty sets. The new paper retains S0–S3 and appends Appendix H.
