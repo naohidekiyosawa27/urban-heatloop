@@ -5,7 +5,7 @@ export async function mountFallback(select,getState){
  host.replaceChildren();labels.replaceChildren();img.style.display='block';status.textContent='Interactive rendering · compatibility mode';
  const help=document.querySelector('.scene-help');help.textContent='Select an asset · +/− to zoom';
  const c=document.createElement('canvas');c.style.pointerEvents='none';host.append(c);const ctx=c.getContext('2d');
- const names={Market:'Market',PV:'Solar PV',Kitchen:'Cooking hub',Digester:'Shared AD',Waste:'Organic waste',Buffer:'Gas buffer',Cart:'E-cart',Grid:'PLN grid'};
+ const names={Market:'Market',PV:'Solar PV',Kitchen:'Cooking hub',Digester:'Anaerobic digestion',Waste:'Organic waste',Buffer:'Gas buffer',Cart:'E-cart',Grid:'PLN grid'};
  let zoom=1,draw=true,active='PV',moved=false,dims={w:0,h:0},dirty=true;
  const pins={};for(const [k,name] of Object.entries(names)){const b=document.createElement('button');b.className='asset-pin';b.textContent=name;b.onclick=()=>select(k);b.setAttribute('aria-label','Select '+name);labels.append(b);pins[k]=b;}
  function geometry(){const w=scene.clientWidth,h=scene.clientHeight,ratio=1400/900,iw=Math.min(w,h*ratio)*zoom,ih=iw/ratio;return {w,h,iw,ih,x:(w-iw)/2,y:(h-ih)/2}}

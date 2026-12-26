@@ -11,7 +11,7 @@ export async function mountCity(select, getState){
  scene.add(new T.HemisphereLight(0xe7f8ff,0x708468,2.35));let sun=new T.DirectionalLight(0xffe2bf,3.05);sun.position.set(-40,58,29);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-55;sun.shadow.camera.right=55;sun.shadow.camera.top=45;sun.shadow.camera.bottom=-45;sun.shadow.camera.far=150;sun.shadow.bias=-.0005;scene.add(sun);const fill=new T.DirectionalLight(0xd9f4ef,.75);fill.position.set(40,22,-30);scene.add(fill);
  const asset=await new GLTFLoader().loadAsync('./assets/district.glb');
  scene.add(asset.scene);asset.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
- const info={Market:['Market',[-7,5,-5]],PV:['Solar PV',[-7,5.3,-10]],Kitchen:['Cooking hub',[6,5.7,.6]],Digester:['Shared AD',[30,6.7,-11]],Waste:['Organic waste',[27,3.5,2]],Buffer:['Gas buffer',[28,4,-17]],Cart:['E-cart',[4,2.6,9]],Grid:['PLN grid',[13,4,18]]};
+ const info={Market:['Market',[-7,5,-5]],PV:['Solar PV',[-7,5.3,-10]],Kitchen:['Cooking hub',[6,5.7,.6]],Digester:['Anaerobic digestion',[30,6.7,-11]],Waste:['Organic waste',[27,3.5,2]],Buffer:['Gas buffer',[28,4,-17]],Cart:['E-cart',[4,2.6,9]],Grid:['PLN grid',[13,4,18]]};
  const pins={};for(const [key,[name,point]] of Object.entries(info)){const el=document.createElement('button');el.className='asset-pin';el.dataset.asset=key;el.innerHTML='<i></i>'+name;el.setAttribute('aria-label','Select '+name);el.addEventListener('click',()=>select(key));labels.append(el);pins[key]={el,v:new T.Vector3(...point)}}
  const flowDefs=[
  {key:'pv',points:[[-7,4.6,-4],[-7,.6,4],[6,.6,4],[6,3.3,.6]],color:0xe8b94e},
