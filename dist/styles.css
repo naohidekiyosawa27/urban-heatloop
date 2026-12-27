@@ -115,3 +115,5 @@ tbody tr:hover{background:#e5f0f8}
 .source-list a{color:#175987}
 .download{background:#ebf3fa;color:#173d5e}
 footer{border-top:1px solid var(--border);margin-top:16px}
+
+.paper-banner{display:flex;justify-content:space-between;gap:24px;align-items:center;padding:20px 24px;margin-bottom:18px;border-left:4px solid var(--sun);}.paper-banner h2{font-size:21px;margin:4px 0 8px}.paper-banner p{line-height:1.55;max-width:900px;margin:7px 0}.paper-banner .btn{flex-shrink:0;text-decoration:none}@media(max-width:720px){.paper-banner{flex-direction:column;align-items:flex-start;padding:18px}.paper-banner .btn{width:100%;text-align:center}}

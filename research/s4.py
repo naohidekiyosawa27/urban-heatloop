@@ -45,11 +45,11 @@ for kind in ['Broad','Qualified']:
  for year in [2030,2035,2045]:
   for path in m.PATHS:
    a=m.applypath(p,year,path);z=solve(a);joint=(z['rlpg']>=.8)&(z['rghg']>=.5); pos=z['npv']>0; t12=npvat(z,.12)>0
-   q=np.quantile(z['npv'],[.05,.5,.95]);rows.append(dict(kind=kind,year=year,path=path,n=N,P_NPV=float(pos.mean()),P_joint=float(joint.mean()),P_all=float((pos&joint).mean()),P_NPV_at12=float(t12.mean()),npv5=q[0],npv50=q[1],npv95=q[2],rlpg50=float(np.median(z['rlpg'])),rghg50=float(np.median(z['rghg']))))
+   q=np.quantile(z['npv'],[.05,.5,.95]);rows.append(dict(kind=kind,year=year,path=path,n=N,P_NPV=float(pos.mean()),P_joint=float(joint.mean()),P_all=float((pos&joint).mean()),P_NPV_at12=float(t12.mean()),npv5=q[0],npv50=q[1],npv95=q[2],rlpg50=float(np.median(z['rlpg'])),rghg50=float(np.median(z['rghg'])),rlpg5=float(np.quantile(z['rlpg'],.05)),rlpg95=float(np.quantile(z['rlpg'],.95)),rghg5=float(np.quantile(z['rghg'],.05)),rghg95=float(np.quantile(z['rghg'],.95))))
    if year==2030 and path=='Reference':
     data[kind]=z['npv']/1e6
     for key in ranges:
-     if np.std(a[key])>0:rank.append(dict(kind=kind,parameter=key,npv=float(spearmanr(a[key],z['npv']).statistic),lcoe=float(spearmanr(a[key],z['lcoe']).statistic)))
+     if np.std(a[key])>0:rank.append(dict(kind=kind,parameter=key,npv=float(spearmanr(a[key],z['npv']).statistic),lcoe=float(spearmanr(a[key],z['lcoe']).statistic),rlpg=float(spearmanr(a[key],z['rlpg']).statistic),rghg=float(spearmanr(a[key],z['rghg']).statistic)))
     pd.DataFrame({'npv':z['npv'],'rlpg':z['rlpg'],'rghg':z['rghg'],'npv_at12':npvat(z,.12)}).to_csv(P/f's4_draws_{kind.lower()}.csv',index=False)
 mc=pd.DataFrame(rows);mc.to_csv(P/'s4_mc.csv',index=False);sr=pd.DataFrame(rank);sr.to_csv(P/'s4_sensitivity.csv',index=False)
 print(mc[(mc.path=='Reference')].to_string(index=False))
